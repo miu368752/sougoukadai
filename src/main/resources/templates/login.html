@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+	<meta charset="UTF-8">
+	<title>ログイン</title>	
+	</head>
+	<body>
+
+		<h2>ログイン</h2>
+
+	    <form th:action="@{/login}" th:object="${loginForm}"  method="POST" >
+	  
+	    	<input type="email" th:field="*{email}" placeholder="メールアドレス"><br>
+	    	<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-msg"></div>
+			<br>
+	
+	    	<input type="password" th:field="*{password}" placeholder="パスワード" ><br>
+	    	<div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-msg"></div>
+			<br>
+	    	<input type="submit" value="ログイン" class="btn">
+	    </form>
+
+		<br>
+		<a th:href="@{/register}">新規ユーザ登録</a>
+
+	</body>
+</html>
