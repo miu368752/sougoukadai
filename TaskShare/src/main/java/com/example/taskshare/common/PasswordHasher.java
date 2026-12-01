@@ -1,4 +1,4 @@
-package com.example.taskshare.security;
+package com.example.taskshare.common;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
