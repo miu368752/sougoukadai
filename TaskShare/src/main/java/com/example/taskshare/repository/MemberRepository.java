@@ -1,8 +1,14 @@
+
+package com.example.taskshare.repository;
+
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.example.taskshare.model.Member;
 
 import lombok.RequiredArgsConstructor;
 
@@ -11,6 +17,9 @@ import lombok.RequiredArgsConstructor;
 public class MemberRepository {
 
 	private final JdbcTemplate jdbcTemplate;
+
+	public record Credential(Member member, String passwordHash) {
+	}
 
 	public Optional<Credential> findByEmail(String email) {
 
