@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head xmlns:th="http://www.thymeleaf.org">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タスク一覧画面</title>
+<!-- link rel="stylesheet" th:href="@{/css/task-list.css}" -->
+<link rel="stylesheet" href="../static/css/task-list.css">
+</head>
+<body>
+	<div class="screen-container">
+		<h1 clas="screen-title">タスク一覧</h1>
+		<main class="task-content">
+			<table class="task-table">
+				<thread>
+					<tr>
+						<th class="task-content-element">タスク内容</th>
+						<th class="due-date">期限</th>
+						<th class="assignee">担当者</th>
+						<th class="status">ステータス</th>
+						<th class="button">更新</th>
+						<th class="button">削除</th>
+					</tr>
+				</thread>
+				<tbody>
+					<!--登録されているタスクが0件の場合-->
+					<tr th:if="${tasks == null or #lists.isEmpty(tasks)}">
+						<td colspan="6" class="empty-message">
+							登録されているタスクはありません。
+						</td>
+					</tr>
+					
+					<!--タスクが登録されている場合-->
+					<tr class="task-row" th:each="task: ${tasks}">
+						<td th:text="${task.content}"></td>
+						<td th:text="${#temporals.format(task.dueDate, 'yyyy/MM/dd')}" th:classappend="${task.overdue} ? 'overdue'"></td>
+						<td th:text="${task.assignee"></td>
+						<td th:text="${task.status}" th:class="${task.statusClass}"></td>
+						<td>
+							<form th:action="@{/tasks_update}" method="get">
+								<input type="hidden" name="id" th:vlaue="${task.id}">
+								<button type="submit" class="action-button">更新</button>
+							</form>
+						</td>
+						<td>
+							<form th:action="@{/tasks_delete}" method="get">
+								<input type="hidden" name="id" th:vlaue="${task.id}">
+								<button type="submit" class="action-button">削除</button>
+							</form>
+						</td>
+					</tr>
+					<tr class="add-task-row">
+						<td colspan="6">
+							<a class="add-task-link" th:href="@{/tasks_create}">
+								＋ 新しいタスクの追加
+							</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</main>
+		
+		<div class="logout-area">
+			<form th:action="@{/logout}" method="post">
+				<button type="submit" class="logout-button">
+					ログアウト
+				</button>
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>

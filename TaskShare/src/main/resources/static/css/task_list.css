@@ -1,0 +1,173 @@
+@charset "UTF-8";
+
+body {
+	margin: 0;
+	padding: 18px;
+	
+	color: #000000;
+	background-color: #ffffff;
+}
+
+.screen-container{
+	position: relative;
+	
+	min-width: 850px;
+	min-height: 520px;
+	padding: 20px 24px;
+	border: 2px;
+}
+
+.screen-title{
+	margin: 0;
+	font-size: 20px;
+	font-weight: normal;
+}
+
+.task-content{
+	width: 1200px;
+	max-width: 90%;
+	margin: 60px auto 70px;
+}
+
+.task-table{
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.task-table th,
+.task-table td{
+	height: 38px;
+	padding: 5px 8px;
+	border: 1px solid #222222;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.task-table th{
+	color: #ffffff;
+	background-color: #344153;
+	font-weight: normal;
+	text-align: left;
+}
+
+.task-content-element{
+	width: 40%;
+}
+
+.due-date{
+	width: 15%;
+}
+
+.assignee{
+	width: 12%;
+}
+
+.status{
+	width: 13%;
+}
+
+.button{
+	width: 10%;
+}
+
+.task-table td:nth-child(2),
+.task-table td:nth-child(3),
+.task-table td:nth-child(4){
+	text-align: center;
+}
+
+.task-table td:nth-child(5),
+.task-table td:nth-child(6){
+	padding: 2px 6px;
+	text-align:center;
+}
+
+.action-button{
+	width: 100%;
+	height: 26px;
+	
+	padding: 0 8px;
+	
+	border: 1px solid #222222;
+	border-radius: 6px;
+	
+	color: #000000;
+	font-size:16px;
+	background: linear-gradient(
+		#ffffff, #eeeeee
+	);
+	cursor: pointer;
+}
+
+.action-button:hover{
+	background: #e2e2e2;
+}
+
+
+.task-table:has(.empty-message) .task-row{
+	display: none;
+}
+
+.add-task-row td{
+	height: 34px;
+	padding-left: 14px;
+}
+
+.add-task-link{
+	color: #1557c0;
+	font-size: 17px;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.add-task-link:hover{
+	text-decoration: underline;
+}
+
+
+.status-completed{
+	color: #00b050;
+	font-weight: bold;
+}
+
+.status-in-progress{
+	color: #ffaa00;
+	font-weight: bold;
+}
+
+.status-not-started{
+	color: #ff0000;
+	font-weight: bold;
+}
+
+.overdue{
+	color: #ff0000;
+	font-weight: bold;
+}
+
+.empty-message{
+	text-align: center;
+}
+
+.logout-area{
+	position:absolute;
+	right: 28px;
+	bottom: 16px;
+}
+
+.logout-button{
+	padding: 0;
+	border: none;
+	outline: none;
+	box-shadow: none;
+	color: #000000;
+	font-size: 17px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.logout-button:hover{
+	color: #1557c0;
+	text-decoration:underline;
+}
