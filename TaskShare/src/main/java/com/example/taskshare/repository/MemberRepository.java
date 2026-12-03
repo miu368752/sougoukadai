@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import com.example.taskshare.form.RegistrationForm;
 import com.example.taskshare.model.Member;
 
 import lombok.RequiredArgsConstructor;
@@ -44,5 +45,19 @@ public class MemberRepository {
 		String passwordHash = (String) one.get("password_hash");
 
 		return Optional.of(new Credential(member, passwordHash));
+	}
+	
+	public boolean insert(RegistrationForm form, String passwordHash) {
+		String sql =
+			"INSERT INTO users(display_name, email, password_hash, team_id) values(?, ?, ? ,?)";
+
+		int result = jdbcTemplate.update(
+				sql,
+				form.getDisplayName(),
+				form.getEmail(),
+				passwordHash,
+				1);
+		
+		return result ==1;
 	}
 }
