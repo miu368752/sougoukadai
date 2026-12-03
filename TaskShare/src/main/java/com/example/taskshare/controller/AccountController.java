@@ -1,8 +1,11 @@
 package com.example.taskshare.controller;
 
+import java.util.Optional;
+
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.taskshare.form.LoginForm;
 import com.example.taskshare.form.RegistrationForm;
+import com.example.taskshare.model.Member;
 import com.example.taskshare.model.RegistrationResult;
 import com.example.taskshare.service.MemberService;
 
@@ -51,11 +55,9 @@ public class AccountController {
 		} else {
 			loginForm.setPassword(null);
 			model.addAttribute("errorMessage", "メールアドレスまたはパスワードが正しくありません");
-			return "login";
+			return "login";}
 		}
-				// 正常な場合にタスク画面へ遷移する
-				return "redirect:/tasks";
-				}
+				
 
 	/*--- ログアウト「---*/
 	@PostMapping("/logout")
