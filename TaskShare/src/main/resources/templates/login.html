@@ -9,7 +9,7 @@
 		<h2>ログイン</h2>
 
 	    <form th:action="@{/login}" th:object="${loginForm}"  method="POST" >
-			<div th:if="${errorMessage}" th:text="*{errorMessage}" class="error-msg"></div>
+			<div th:if="${errorMessage}" th:text="${errorMessage}" class="error-msg"></div>
 	    	<input type="email" th:field="*{email}" placeholder="メールアドレス"><br>
 	    	<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-msg"></div>
 			<br>
