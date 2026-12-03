@@ -125,6 +125,9 @@ body {
 	text-decoration: underline;
 }
 
+.task-completed{
+	text-decoration: line-through;
+}
 
 .status-completed{
 	color: #00b050;

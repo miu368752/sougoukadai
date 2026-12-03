@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>タスク一覧画面</title>
-<!-- link rel="stylesheet" th:href="@{/css/task-list.css}" -->
-<link rel="stylesheet" href="../static/css/task-list.css">
+<link rel="stylesheet" th:href="@{/css/task_list.css}">
+<!-- <link rel="stylesheet" href="../static/css/task_list.css"> -->
 </head>
 <body>
 	<div class="screen-container">
@@ -32,10 +32,22 @@
 					
 					<!--タスクが登録されている場合-->
 					<tr class="task-row" th:each="task: ${tasks}">
-						<td th:text="${task.content}"></td>
-						<td th:text="${#temporals.format(task.dueDate, 'yyyy/MM/dd')}" th:classappend="${task.overdue} ? 'overdue'"></td>
-						<td th:text="${task.assignee"></td>
-						<td th:text="${task.status}" th:class="${task.statusClass}"></td>
+						<td th:text="${task.content}" th:classappend="${task.status=='DONE'} ? 'task-completed' : ''" ></td>
+						<td th:text="${task.dueDate !=null
+							    ? #temporals.format(task.dueDate, 'yyyy/MM/dd')
+							    : ''}"
+							 th:classappend="${task.dueDate != null
+							    and task.dueDate.isBefore(T(java.time.LocalDate).now())
+							    and task.status != 'DONE'} ? 'overdue' : '' "></td>
+						<td th:text="${task.assigneeName}"></td>
+						<td th:text="${task.status == 'TODO' ? '未着手' : 
+					                   task.status == 'DOING' ? '進行中' : 
+								       task.status == 'DONE' ? '完了' : task.status}"
+						    th:classappend="${task.status == 'DONE'}
+							     ? 'status-completed'
+								 : (${task.status == 'DOING'}
+								     ? 'status-in-progress'
+									 : 'status-not-started')" ></td>
 						<td>
 							<form th:action="@{/tasks_update}" method="get">
 								<input type="hidden" name="id" th:vlaue="${task.id}">
