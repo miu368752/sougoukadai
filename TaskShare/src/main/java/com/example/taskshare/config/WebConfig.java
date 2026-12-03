@@ -1,8 +1,11 @@
 package com.example.taskshare.config;
 
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-public class WebConfig　implements WebMvcConfigurer {
+public class WebConfig implements WebMvcConfigurer {
 	private final SessionGuard sessionGuard;
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
