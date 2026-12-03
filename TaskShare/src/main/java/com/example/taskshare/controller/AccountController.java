@@ -33,15 +33,26 @@ public class AccountController {
 	
 	private final MemberService memberService;
 
+
+
+	
 	@PostMapping("/login")
 	public String login(
 			@Validated @ModelAttribute LoginForm loginForm, 
-			BindingResult result) {
+			BindingResult result,HttpSession session, Model model) {
 		// 入力エラーがある場合にはログイン画面に戻す
 				if (result.hasErrors()) {
 					return "login";
 				}
-				
+		Optional<Member> opt = memberService.login(loginForm.getEmail(), loginForm.getPassword());
+		if (opt.isPresent()) {
+			 session.setAttribute("member", opt.get());
+			return "redirect:/tasks";
+		} else {
+			loginForm.setPassword(null);
+			model.addAttribute("errorMessage", "メールアドレスまたはパスワードが正しくありません");
+			return "login";
+		}
 				// 正常な場合にタスク画面へ遷移する
 				return "redirect:/tasks";
 				}
