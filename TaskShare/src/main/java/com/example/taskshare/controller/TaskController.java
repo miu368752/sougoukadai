@@ -1,0 +1,58 @@
+package com.example.taskshare.controller;
+
+
+import jakarta.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+
+import com.example.taskshare.form.TaskForm;
+import com.example.taskshare.model.Member;
+import com.example.taskshare.service.TaskService;
+
+import lombok.RequiredArgsConstructor;
+
+@Controller
+@RequiredArgsConstructor
+public class TaskController {
+	
+	private final TaskService service;
+	
+	@GetMapping("/create")
+	public String showcreateForm(
+		 @ModelAttribute ("taskForm")TaskForm form){
+		return "tasks_create";
+	}
+	
+	/*--- 作成画面から一覧画面表示リクエスト ---*/
+	@GetMapping("/tasks_create")
+	public String create(
+		@Validated @ModelAttribute  ("taskForm")TaskForm form,
+		BindingResult result,
+		HttpSession session) {
+
+	// 入力エラーがある場合には登録画面に戻す
+	if (result.hasErrors()) {
+		return "tasks_create";	
+	}
+	
+	Member member=(Member)session.getAttribute("member");
+	
+	 service.create(form,member);
+
+
+     // 正常な場合に 一覧画面に 遷移する
+     return "redirect:/tasks";
+	}
+	
+	
+	
+	
+	
+}
+	
+	
+	

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>タスク新規作成</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<h2>タスク新規作成</h2>
+
+    <form th:action="@{/tasks_create}" method="POST" 
+    		th:object="${taskForm}">
+		【タスク内容】<br>
+		<input type="text" th:field="*{content}"><br>
+    	<div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error-msg"></div>
+		<br>
+    	【期限】<br>
+    	<input type="date" th:field="*{due_date}"><br>
+    	<div th:if="${#fields.hasErrors('due_date')}" th:errors="*{due_date}" class="error-msg"></div>
+		<br>
+		<br>
+    	<input type="submit" value="作成" class="btn">		<br>
+		<br>
+		<a th:href="@{/tasks}">一覧画面に戻る</a>
+    </form>
+
+</body>
+</html>
