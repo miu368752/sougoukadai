@@ -25,22 +25,11 @@ public class TaskListController {
 	public String showTasks(Model model, HttpSession session) {
 		
 		// セッションからログインユーザー情報を取得
-		// 【未調整】memberについてはログイン担当さんと格納名を調整
 		Member member = (Member) session.getAttribute("member");
 		
 		//何らかの理由でセッションが保存されていなかった際にログイン画面へ遷移させる
 		if (member == null) {
-			member = new Member();
-			
-			member.setId(1);
-			member.setDisplayName("田中");
-			member.setEmail("tanaka@example.test");
-			member.setTeamId(1);
-			member.setTeamName("開発チームA");
-			
-			session.setAttribute("member", member);
-			
-			//return "redirect:/login";
+			return "redirect:/login";
 		}
 		
 		// ログインユーザーの所属チームIDを取得
