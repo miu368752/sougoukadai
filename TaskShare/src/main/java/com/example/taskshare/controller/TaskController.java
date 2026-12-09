@@ -8,6 +8,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.taskshare.form.TaskForm;
 import com.example.taskshare.model.Member;
@@ -21,14 +22,14 @@ public class TaskController {
 	
 	private final TaskService service;
 	
-	@GetMapping("/create")
+	@GetMapping("/tasks_create")
 	public String showcreateForm(
 		 @ModelAttribute ("taskForm")TaskForm form){
 		return "tasks_create";
 	}
 	
 	/*--- 作成画面から一覧画面表示リクエスト ---*/
-	@GetMapping("/tasks_create")
+	@PostMapping("/tasks_create")
 	public String create(
 		@Validated @ModelAttribute  ("taskForm")TaskForm form,
 		BindingResult result,

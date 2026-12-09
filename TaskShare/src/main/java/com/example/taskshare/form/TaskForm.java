@@ -25,7 +25,7 @@ public class TaskForm {
 	    
 	    private String status;
 	    
-	    private Long assignee_id;
+	    private Long assignee;
 		
 
 }
