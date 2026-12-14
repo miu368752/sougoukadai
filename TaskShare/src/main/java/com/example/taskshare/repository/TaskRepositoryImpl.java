@@ -33,6 +33,7 @@ public class TaskRepositoryImpl implements TaskRepository {
 	}
 
 
+
 	@Override
 	public boolean update(Member member,long id,TaskForm form) {
 		
@@ -51,6 +52,7 @@ public class TaskRepositoryImpl implements TaskRepository {
 				form.getDue_date(),
 				form.getStatus(),
 				id
+
 				);
 		
 		return count>0;

@@ -61,7 +61,7 @@ public class TaskController {
 	/*--- 削除画面から一覧画面表示リクエスト ---*/
 	@PostMapping("/tasks_delete")
 	public String delete(
-		@RequestParam("id") long id, HttpSession session) {
+		@RequestParam("id") Integer id, HttpSession session) {
 
 	
 	Member member=(Member)session.getAttribute("member");
@@ -104,3 +104,5 @@ public class TaskController {
      return "redirect:/tasks";
 	}
 }
+	
+	
