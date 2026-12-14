@@ -31,18 +31,15 @@ public class TaskRepositoryImpl implements TaskRepository {
 		
 
 	}
-public void delete(TaskForm form,Integer memberId) {
+public void delete(Integer id,Integer teamId) {
 		
 		String sql=
-				"DELETE FROM tasks"+
-		        "(content,due_date,status,assignee_id)"+
-				"VALUES(?,?,?,?)";
+				"DELETE tasks FROM tasks "+
+		        "INNER JOIN users ON tasks.assignee_id=users.id "+
+				"WHERE tasks.id=? AND users.team_id=? ";
 		
 		jbdcTemplate.update
-		(sql,form.getContent(),
-				form.getDue_date(),
-				"TODO",
-				memberId
+		(sql,id,teamId
 				);
 		
 

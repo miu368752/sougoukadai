@@ -22,5 +22,13 @@ public class TaskServiceImpl implements TaskService {
 		
 		repository.insert(form,member.getId());
 	}
+	
+	@Override
+	
+	public void delete(Integer id,Member member){
+		
+		repository.delete(id, member.getTeamId());
+	}
+
 
 }
