@@ -10,13 +10,14 @@
 	<h2>タスク削除</h2>
 
     <form th:action="@{/tasks_delete}" method="POST" 
-    		th:object="${task}">
+    		th:object="${taskForm}">
+			<input type="hidden" name="id" th:value="*{id}">
 		【タスク内容】<br>
-		<p th:text="${task.content}"></p>
+		<p th:text="${content}"></p>
     	【期限】<br>
-    	<p th:text="${task.dueDate}"></p>
+    	<p th:text="${dueDate}"></p>
 		【担当者】<br>
-		<p th:text="${task.assigneeName}"></p>		
+		<p th:text="${assigneeName}"></p>		
     	【ステータス】<br>
 		<br>
 		<input type="submit" value="削除" class="btn">		<br>
