@@ -11,7 +11,7 @@ public interface TaskService {
 	
 	void create(TaskForm form,Member member);
 	
-	//boolean update(Member member,long id,TaskForm form);
+	boolean update(Member member,long id,TaskForm form);
 	
 	//boolean delete(Member member,long id);
 

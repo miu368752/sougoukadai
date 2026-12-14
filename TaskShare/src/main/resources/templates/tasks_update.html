@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>タスク更新</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<h2>タスク更新</h2>
+
+    <form th:action="@{/tasks_update}" method="POST" 
+    		th:object="${taskForm}">
+		【タスク内容】<br>
+		<input type="text" th:field="*{content}"><br>
+    	<div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error-msg"></div>
+		<br>
+    	【期限】<br>
+    	<input type="date" th:field="*{due_date}"><br>
+    	<div th:if="${#fields.hasErrors('due_date')}" th:errors="*{due_date}" class="error-msg"></div>
+		<br>
+		【担当者】<br>
+		<p th:text="*{assignee}"></p>
+		<input type="hidden" th:field="*{assignee}">
+		<div th:if="${#fields.hasErrors('assignee')}" th:errors="*{assignee}" class="error-msg"></div>
+		<br>
+		【ステータス】<br>
+		<p th:text="*{status}"></p>
+		<input type="hidden" th:field="*{status}">
+		<div th:if="${#fields.hasErrors('status')}" th:errors="*{status}" class="error-msg"></div>
+		<br>
+		
+		<p th:text="*{id}"></p>
+		<input type="hidden" th:field="*{id}">
+		<div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" class="error-msg"></div>
+		<br>		
+		
+		<br>
+    	<input type="submit" value="更新" class="btn">		<br>
+		<br>
+		<a th:href="@{/tasks}">一覧画面に戻る</a>
+    </form>
+
+</body>
+</html>

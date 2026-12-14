@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.example.taskshare.form.TaskForm;
+import com.example.taskshare.model.Member;
 
 import lombok.RequiredArgsConstructor;
 
@@ -14,7 +15,6 @@ public class TaskRepositoryImpl implements TaskRepository {
 	private final JdbcTemplate jbdcTemplate;
 	
 	@Override
-	//long memberId, 横流し
 	public void insert(TaskForm form,Integer memberId) {
 		
 		String sql=
@@ -32,4 +32,26 @@ public class TaskRepositoryImpl implements TaskRepository {
 
 	}
 
+	@Override
+	public boolean update(Member member,long id,TaskForm form) {
+		
+		String sql２ =
+				" UPDATE             " + 
+				"  tasks         " + 
+				" SET                " + 
+				"   content = ? ,    " + 
+				"   due_date = ? , " + 
+				"   status = ?  " + 
+				" WHERE              " + 
+				"   id = ?    ";
+		
+		int count=jbdcTemplate.update
+		(sql２,form.getContent(),
+				form.getDue_date(),
+				form.getStatus(),
+				id
+				);
+		
+		return count>0;
+	}
 }
