@@ -12,7 +12,7 @@ public interface TaskService {
 	void create(TaskForm form,Member member);
 	void delete(Integer id,Member member);
 	
-	//boolean update(Member member,long id,TaskForm form);
+	boolean update(Member member,long id,TaskForm form);
 	
 	//boolean delete(Member member,long id);
 

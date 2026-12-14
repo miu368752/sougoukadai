@@ -24,13 +24,14 @@ public class TaskController {
 	
 	private final TaskService service;
 	
+	/*--- 作成画面から一覧画面表示リクエスト ---*/
 	@GetMapping("/tasks_create")
 	public String showcreateForm(
 		 @ModelAttribute ("taskForm")TaskForm form){
 		return "tasks_create";
 	}
 	
-	/*--- 作成画面から一覧画面表示リクエスト ---*/
+	/*--- 作成リクエスト ---*/
 	@PostMapping("/tasks_create")
 	public String create(
 		@Validated @ModelAttribute  ("taskForm")TaskForm form,
@@ -72,10 +73,38 @@ public class TaskController {
      return "redirect:/tasks";
 	}
 	
+	/*--- 一覧画面から更新画面表示リクエスト ---*/
+	@GetMapping("/tasks_update")
+	public String showupdateForm(
+		 @ModelAttribute ("taskForm")TaskForm form){
+		return "tasks_update";
+	}
+		
 	
 	
+	/*--- 更新リクエスト ---*/
+	@PostMapping("/tasks_update")
+	public String update(
+		@Validated @ModelAttribute  ("taskForm")TaskForm form,
+		BindingResult result,
+		HttpSession session) {
+
+	// 入力エラーがある場合には更新画面に戻す
+	if (result.hasErrors()) {
+		return "tasks_update";	
+	}
 	
+	Member member=(Member)session.getAttribute("member");
+	Long id=form.getId();
+	
+	 service.update(member,id,form);
+
+
+     // 正常な場合に 一覧画面に 遷移する
+     return "redirect:/tasks";
+	}
 }
+	
 	
 	
 	

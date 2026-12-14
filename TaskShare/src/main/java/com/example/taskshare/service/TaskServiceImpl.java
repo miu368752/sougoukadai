@@ -31,4 +31,10 @@ public class TaskServiceImpl implements TaskService {
 	}
 
 
+	@Override
+	public boolean update(Member member,long id,TaskForm form) {
+		
+		return repository.update(member,id,form);
+		
+	}
 }
