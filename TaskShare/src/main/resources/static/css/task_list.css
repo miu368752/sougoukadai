@@ -1,176 +1,265 @@
+
 @charset "UTF-8";
 
+/* 全体共通 */
+* {
+	box-sizing: border-box;
+}
+
+/* 画面全体 */
 body {
 	margin: 0;
-	padding: 18px;
-	
-	color: #000000;
-	background-color: #ffffff;
+	min-height: 100vh;
+	padding: 20px;
+
+	background: linear-gradient(
+		160deg,
+		#e1ebff 5%,
+		#86b8e4 52%,
+		#183b5d
+	);
+
+	color: #142c45;
+	font: 16px/1.5 system-ui, sans-serif;
 }
 
-.screen-container{
+/* 画面コンテナ */
+.screen-container {
 	position: relative;
-	
-	min-width: 850px;
+
+	width: min(100%, 1200px);
 	min-height: 520px;
-	padding: 20px 24px;
-	border: 2px;
+	margin: 30px auto;
+	padding: 32px 28px 80px;
+
+	border: 1px solid #ffffffb3;
+	border-radius: 18px;
+
+	background: #f5f9ffd9;
+	box-shadow: 0 16px 40px #102e4c33;
 }
 
-.screen-title{
+/* 画面タイトル */
+.screen-title {
 	margin: 0;
-	font-size: 20px;
-	font-weight: normal;
+	text-align: center;
+
+	font-size: 24px;
+	font-weight: 700;
 }
 
-.task-content{
-	width: 1200px;
-	max-width: 90%;
-	margin: 60px auto 70px;
-}
-
-.task-table{
+/* タスク一覧 */
+.task-content {
 	width: 100%;
+	margin: 45px auto 50px;
+	overflow-x: auto;
+}
+
+/* テーブル */
+.task-table {
+	width: 100%;
+	min-width: 750px;
+
 	border-collapse: collapse;
 	table-layout: fixed;
+
+	background: #ffffffb3;
 }
 
+/* テーブル共通 */
 .task-table th,
-.task-table td{
-	height: 38px;
-	padding: 5px 8px;
-	border: 1px solid #222222;
+.task-table td {
+	height: 42px;
+	padding: 8px;
+
+	border: 1px solid #b5c9dc;
+
 	vertical-align: middle;
 	white-space: nowrap;
 }
 
-.task-table th{
+/* ヘッダー */
+.task-table th {
 	color: #ffffff;
-	background-color: #344153;
-	font-weight: normal;
-	text-align: left;
+	background: #245680;
+
+	font-weight: 700;
+	text-align: center;
 }
 
-.task-content-element{
-	width: 40%;
+/* 各列の幅 */
+.task-content-element {
+	width: 35%;
 }
 
-.due-date{
+.due-date {
 	width: 15%;
 }
 
-.assignee{
+.assignee {
 	width: 12%;
 }
 
-.status{
-	width: 13%;
+.status {
+	width: 14%;
 }
 
-.button{
-	width: 10%;
+.button {
+	width: 12%;
 }
 
+/* テーブルの文字配置 */
 .task-table td:nth-child(2),
 .task-table td:nth-child(3),
-.task-table td:nth-child(4){
+.task-table td:nth-child(4) {
 	text-align: center;
 }
 
+/* 更新・削除ボタン */
 .task-table td:nth-child(5),
-.task-table td:nth-child(6){
-	padding: 2px 6px;
-	text-align:center;
+.task-table td:nth-child(6) {
+	padding: 5px;
+	text-align: center;
 }
 
-.action-button{
+.action-button {
 	width: 100%;
-	height: 26px;
-	
-	padding: 0 8px;
-	
-	border: 1px solid #222222;
+	min-height: 32px;
+	padding: 4px 8px;
+
+	border: 0;
 	border-radius: 6px;
-	
-	color: #000000;
-	font-size:16px;
-	background: linear-gradient(
-		#ffffff, #eeeeee
-	);
+
+	color: #ffffff;
+	background: #245680;
+
+	font: inherit;
+	font-weight: 600;
+
 	cursor: pointer;
 }
 
-.action-button:hover{
-	background: #e2e2e2;
+.action-button:hover {
+	background: #1b456a;
 }
 
+.action-button:focus-visible,
+.logout-button:focus-visible,
+.add-task-link:focus-visible {
+	outline: 2px solid #245680;
+	outline-offset: 3px;
+}
 
-.task-table:has(.empty-message) .task-row{
+/* タスクが0件の場合 */
+.task-table:has(.empty-message) .task-row {
 	display: none;
 }
 
-.add-task-row td{
-	height: 34px;
-	padding-left: 14px;
+.empty-message {
+	height: 60px !important;
+	text-align: center;
+	color: #526e89;
 }
 
-.add-task-link{
-	color: #1557c0;
-	font-size: 17px;
-	cursor: pointer;
+/* 新しいタスク追加 */
+.add-task-row td {
+	height: 50px;
+	padding: 8px 14px;
+
+	background: #edf5ff;
+}
+
+.add-task-link {
+	color: #174e7a;
+	font-size: 16px;
+	font-weight: 700;
+
 	text-decoration: none;
 }
 
-.add-task-link:hover{
+.add-task-link:hover {
 	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
-.task-completed{
+/* 完了タスク */
+.task-completed {
+	color: #718096;
 	text-decoration: line-through;
 }
 
-.status-completed{
-	color: #00b050;
-	font-weight: bold;
+/* ステータス */
+.status-completed {
+	color: #16834a;
+	font-weight: 700;
 }
 
-.status-in-progress{
-	color: #ffaa00;
-	font-weight: bold;
+.status-in-progress {
+	color: #c27a00;
+	font-weight: 700;
 }
 
-.status-not-started{
-	color: #ff0000;
-	font-weight: bold;
+.status-not-started {
+	color: #b52c2c;
+	font-weight: 700;
 }
 
-.overdue{
-	color: #ff0000;
-	font-weight: bold;
+/* 期限切れ */
+.overdue {
+	color: #b52c2c;
+	font-weight: 700;
 }
 
-.empty-message{
-	text-align: center;
-}
-
-.logout-area{
-	position:absolute;
+/* ログアウト */
+.logout-area {
+	position: absolute;
 	right: 28px;
-	bottom: 16px;
+	bottom: 20px;
 }
 
-.logout-button{
-	padding: 0;
-	border: none;
-	outline: none;
-	box-shadow: none;
-	color: #000000;
-	font-size: 17px;
+.logout-button {
+	min-height: 36px;
+	padding: 5px 12px;
+
+	border: 0;
+	border-radius: 6px;
+
+	color: #174e7a;
 	background: transparent;
+
+	font: inherit;
+	font-weight: 600;
+
 	cursor: pointer;
 }
 
-.logout-button:hover{
-	color: #1557c0;
-	text-decoration:underline;
+.logout-button:hover {
+	color: #ffffff;
+	background: #245680;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 600px) {
+
+	body {
+		padding: 10px;
+	}
+
+	.screen-container {
+		margin: 10px auto;
+		padding: 24px 16px 75px;
+	}
+
+	.screen-title {
+		font-size: 22px;
+	}
+
+	.task-content {
+		margin: 30px auto;
+	}
+
+	.logout-area {
+		right: 16px;
+		bottom: 16px;
+	}
 }

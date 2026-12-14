@@ -2,33 +2,42 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 	<meta charset="UTF-8">
+	<meta name ="viewport" content="width=device-width, initial-scale=1.0">
 	<title>ユーザ新規登録</title>	
+	<link rel="stylesheet" th:href="@{/css/login.css}">
 	</head>
-	<body>
+	
+	<body class="login-page">
+		<main class="login-card">
 
-		<h2>新規登録</h2>
+			<h1>新規登録</h1>
+	
+		    <form th:action="@{/register}" th:object="${registrationForm}"  method="POST" >
+				
+				<div class="field">
+					<label for="displayName">表示名</label>
+					<input id ="displayName" type="text" th:field="*{displayName}" autocomplete="nickname"><br>
+					<p class="error-msg" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}"></p>
+				</div>
+				
+				<div class="field">
+					<label for="email">メールアドレス</label>
+					<input id ="email" type="text" th:field="*{email}" autocomplete="email"><br>
+					<p class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+				</div>
+				
+				<div class="field">
+					<label for="password">パスワード</label>
+					<input id ="password" type="text" th:field="*{password}" autocomplete="password"><br>
+					<p class="error-msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+				</div>
+				
+				<button type="submit"> 新規登録</button> 
+		    </form>
 
-	    <form th:action="@{/register}" th:object="${registrationForm}"  method="POST" >
-			
-<!--			表示名-->
-			<input type="text" th:field="*{displayName}" placeholder="表示名"><br>
-			<div th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}" class="error-msg"></div>
-			<br>
-			
-<!--			メールアドレス-->
-	    	<input type="email" th:field="*{email}" placeholder="メールアドレス"><br>
-	    	<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-msg"></div>
-			<br>
-			
-<!--			パスワード	-->
-	    	<input type="password" th:field="*{password}" placeholder="パスワード" ><br>
-	    	<div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-msg"></div>
-			<br>
-	    	<input type="submit" value="新規登録" class="btn">
-	    </form>
-
-		<br>
-		<a th:href="@{/login}">ログイン画面に戻る</a>
-
+			<p class="register">
+				<a th:href="@{/login}">ログイン画面に戻る</a>
+			</p>
+		</main>
 	</body>
 </html>

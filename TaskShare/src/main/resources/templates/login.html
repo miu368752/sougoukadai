@@ -2,26 +2,38 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 	<meta charset="UTF-8">
+	<meta name ="viewport" content="width=device-width, initial-scale=1.0">
 	<title>ログイン</title>	
+	<link rel="stylesheet" th:href="@{/css/login.css}">
 	</head>
-	<body>
+	<body class="login-page">
+		<main class="login-card">
+			<h1>ログイン</h1>
 
-		<h2>ログイン</h2>
+		    <form th:action="@{/login}" th:object="${loginForm}"  method="POST" >
+				
+				<p class="error-msg" role ="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+		    	
+				<div class="field">
+					<label for="email">メールアドレス</label>
+					<input id="email" type="email" th:field="*{email}" autocomplete="username"><br>
+			    	<p class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+				</div>
+				
+				<div class="field">
+					<label for="password">パスワード</label>
+					<input id="password" type="password" th:field="*{password}" autocomplete="current-password"><br>
+					<p class="error-msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+				</div>
+				
+				<button type="submit"> ログイン</button> 
+				
+		    </form>
 
-	    <form th:action="@{/login}" th:object="${loginForm}"  method="POST" >
-			<div th:if="${errorMessage}" th:text="${errorMessage}" class="error-msg"></div>
-	    	<input type="email" th:field="*{email}" placeholder="メールアドレス"><br>
-	    	<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-msg"></div>
-			<br>
-	
-	    	<input type="password" th:field="*{password}" placeholder="パスワード" ><br>
-	    	<div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-msg"></div>
-			<br>
-	    	<input type="submit" value="ログイン" class="btn">
-	    </form>
-
-		<br>
-		<a th:href="@{/register}">新規ユーザ登録</a>
-
+			<p class="register">
+				<a th:href="@{/register}">新規ユーザ登録</a>			
+			</p>
+		</main>
 	</body>
 </html>
+

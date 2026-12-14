@@ -1,29 +1,72 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8">
-<title>タスク新規作成</title>
-<link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>タスク新規作成</title>
+	<link rel="stylesheet" th:href="@{/css/tasks_create.css}">
 </head>
-<body>
 
-	<h2>タスク新規作成</h2>
+<body class="create-page">
 
-    <form th:action="@{/tasks_create}" method="POST" 
-    		th:object="${taskForm}">
-		【タスク内容】<br>
-		<input type="text" th:field="*{content}"><br>
-    	<div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error-msg"></div>
-		<br>
-    	【期限】<br>
-    	<input type="date" th:field="*{due_date}"><br>
-    	<div th:if="${#fields.hasErrors('due_date')}" th:errors="*{due_date}" class="error-msg"></div>
-		<br>
-		<br>
-    	<input type="submit" value="作成" class="btn">		<br>
-		<br>
-		<a th:href="@{/tasks}">一覧画面に戻る</a>
-    </form>
+	<main class="create-card">
+
+		<h1>タスク新規作成</h1>
+
+		<form th:action="@{/tasks_create}"
+			  method="POST"
+			  th:object="${taskForm}">
+
+			<!-- タスク内容 -->
+			<div class="field">
+				<label for="content">タスク内容</label>
+
+				<input
+					type="text"
+					id="content"
+					th:field="*{content}"
+					placeholder="タスク内容を入力してください">
+
+				<div
+					th:if="${#fields.hasErrors('content')}"
+					th:errors="*{content}"
+					class="error-msg">
+				</div>
+			</div>
+
+			<!-- 期限 -->
+			<div class="field">
+				<label for="due_date">期限</label>
+
+				<input
+					type="date"
+					id="due_date"
+					th:field="*{due_date}">
+
+				<div
+					th:if="${#fields.hasErrors('due_date')}"
+					th:errors="*{due_date}"
+					class="error-msg">
+				</div>
+			</div>
+
+			<!-- 作成ボタン -->
+			<button type="submit" class="create-button">
+				作成
+			</button>
+
+		</form>
+
+		<!-- 一覧画面に戻る -->
+		<p class="back-link">
+			<a th:href="@{/tasks}">
+				一覧画面に戻る
+			</a>
+		</p>
+
+	</main>
 
 </body>
 </html>
+

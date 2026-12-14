@@ -23,7 +23,7 @@ public class TaskController {
 	private final TaskService service;
 	
 	/*--- 作成画面から一覧画面表示リクエスト ---*/
-	@GetMapping("/create")
+	@GetMapping("/tasks_create")
 	public String showcreateForm(
 		 @ModelAttribute ("taskForm")TaskForm form){
 		return "tasks_create";
