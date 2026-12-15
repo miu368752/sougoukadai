@@ -31,20 +31,6 @@ public class TaskRepositoryImpl implements TaskRepository {
 		
 
 	}
-public void delete(TaskForm form,Integer memberId) {
-		
-		String sql=
-				"DELETE FROM tasks"+
-		        "(content,due_date,status,assignee_id)"+
-				"VALUES(?,?,?,?)";
-		
-		jbdcTemplate.update
-		(sql,form.getContent(),
-				form.getDue_date(),
-				"TODO",
-				memberId
-				);}
-		
 
 
 	@Override

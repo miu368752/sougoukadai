@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <title>タスク削除</title>
+
 <link rel="stylesheet" th:href="@{/css/create-page.css}">
 </head>
 <body>
 <main class="create-card">
 	<h1>タスク削除</h1>
 
+
     <form th:action="@{/tasks_delete}" method="POST" 
     		th:object="${taskForm}">
 			<input type="hidden" name="id" th:value="*{id}">
 		【タスク内容】<br>
+
 		<p th:text="*{content}"></p>
     	【期限】<br>
     	<p th:text="*{dueDate}"></p>

@@ -51,7 +51,27 @@ public class TaskController {
      // 正常な場合に 一覧画面に 遷移する
      return "redirect:/tasks";
 	}
+	/*--- 削除画面表示リクエスト ---*/
+	@GetMapping("/tasks_delete")
+	public String showdeleteForm(
+		 @ModelAttribute ("taskForm")TaskList task){
+		return "tasks_delete";
+	}
 	
+	/*--- 削除画面から一覧画面表示リクエスト ---*/
+	@PostMapping("/tasks_delete")
+	public String delete(
+		@RequestParam("id") long id, HttpSession session) {
+
+	
+	Member member=(Member)session.getAttribute("member");
+	
+	 service.delete(member,id);
+
+
+     // 正常な場合に 一覧画面に 遷移する
+     return "redirect:/tasks";
+	}
 	
 	/*--- 一覧画面から更新画面表示リクエスト ---*/
 	@GetMapping("/tasks_update")
@@ -83,30 +103,4 @@ public class TaskController {
      // 正常な場合に 一覧画面に 遷移する
      return "redirect:/tasks";
 	}
-	/*--- 削除画面表示リクエスト ---*/
-	@GetMapping("/tasks_delete")
-	public String showdeleteForm(
-		 @ModelAttribute ("taskForm")TaskList task){
-		return "tasks_delete";
-	}
-	
-	/*--- 削除画面から一覧画面表示リクエスト ---*/
-	@PostMapping("/tasks_delete")
-	public String delete(
-		@RequestParam("id") long id, HttpSession session) {
-
-	
-	Member member=(Member)session.getAttribute("member");
-	
-	 service.delete(member,id);
-
-
-     // 正常な場合に 一覧画面に 遷移する
-     return "redirect:/tasks";
-	}
-	
 }
-	
-	
-	
-	
