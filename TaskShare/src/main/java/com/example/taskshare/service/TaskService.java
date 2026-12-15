@@ -13,6 +13,6 @@ public interface TaskService {
 	
 	boolean update(Member member,long id,TaskForm form);
 	
-	//boolean delete(Member member,long id);
+	boolean delete(Member member,long id);
 
 }

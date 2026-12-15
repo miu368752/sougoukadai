@@ -70,4 +70,18 @@ public void delete(TaskForm form,Integer memberId) {
 		return count>0;
 
 	}
-}
+	@Override
+public boolean delete(Member member,long id) {
+		
+		String sql=
+				"DELETE tasks FROM tasks "+
+		        "INNER JOIN users ON tasks.assignee_id=users.id "+
+				"WHERE tasks.id=? AND users.team_id=? ";
+		
+		int count=
+				jbdcTemplate.update
+		(sql,id,member.getTeamId()
+				);
+		return count>0;
+		
+}}

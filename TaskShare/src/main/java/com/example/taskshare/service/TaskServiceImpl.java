@@ -29,4 +29,10 @@ public class TaskServiceImpl implements TaskService {
 		return repository.update(member,id,form);
 		
 	}
+	@Override
+	public boolean delete(Member member,long id) {
+		
+		return repository.delete(member,id);
+		
+	}
 }
